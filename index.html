@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101326">
+<title>AI Liupen</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a30;--panel2:#18223d;--line:#293653;--text:#eef2ff;--muted:#9ba9c7;--accent:#8b7cff;--accent2:#38c8e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#252354 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.side{background:#0d1428dd;border-right:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#08101e;font-weight:900}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);color:var(--text);background:var(--panel2);border-radius:12px;padding:10px 13px}.new{background:linear-gradient(110deg,#7669ed,#2a9fcb);border:0;font-weight:700}
+.side small{color:var(--muted)}.history{display:flex;flex-direction:column;gap:7px}.history button{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent}
+.main{display:flex;flex-direction:column;min-height:100vh;max-width:1050px;width:100%;margin:auto;padding:20px 26px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.top span{color:var(--muted);font-size:13px}
+.content{flex:1;display:flex;flex-direction:column;justify-content:center;padding:32px 0}.welcome{text-align:center;max-width:680px;margin:auto}.welcome h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:10px 0}.gradient{background:linear-gradient(90deg,#a89bff,#5bd9ee);color:transparent;background-clip:text}.welcome p{color:var(--muted)}
+.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:25px}.suggestions button{text-align:left;padding:14px;background:#151e36}
+.messages{width:100%;max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:18px}.msg{padding:15px 17px;border:1px solid var(--line);border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}.user{align-self:flex-end;background:#292c58;max-width:85%}.assistant{align-self:flex-start;background:var(--panel);max-width:95%}.assistant .who{color:#9d96ff;font-size:12px;font-weight:700;margin-bottom:6px}
+.composer{max-width:780px;width:100%;margin:15px auto 0}.inputbox{display:flex;gap:10px;background:var(--panel);border:1px solid var(--line);padding:9px;border-radius:17px;align-items:flex-end}
+textarea{flex:1;resize:none;max-height:180px;min-height:44px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:10px}
+.send{background:linear-gradient(135deg,var(--accent),#369fca);border:0;color:#08101d;font-weight:800;min-width:48px}.hint{text-align:center;color:var(--muted);font-size:11px;margin:9px}
+.status{font-size:12px;color:var(--muted);min-height:18px;margin:5px 3px}.mobilehead{display:none}
+@media(max-width:700px){.app{grid-template-columns:1fr}.side{display:none}.main{padding:14px;min-height:100dvh}.mobilehead{display:flex;align-items:center;gap:10px}.top .desktoplabel{display:none}.suggestions{grid-template-columns:1fr}.content{padding:20px 0}.welcome h1{font-size:35px}}
+</style></head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="logo">L</div> AI Liupen</div>
+ <button class="new" id="newChat">＋ Chat mpya</button>
+ <small>MAZUNGUMZO</small><div class="history" id="history"></div>
+ <div style="margin-top:auto;color:var(--muted);font-size:12px">AI Liupen · General AI assistant</div>
+</aside>
+<main class="main">
+ <header class="top"><div class="mobilehead"><div class="logo">L</div><b>AI Liupen</b></div><span class="desktoplabel">Msaidizi wako wa akili bandia</span><button id="clearBtn">Futa chat</button></header>
+ <section class="content" id="content">
+  <div class="welcome" id="welcome">
+   <div class="logo" style="margin:auto;width:54px;height:54px;font-size:22px">L</div>
+   <h1>Karibu <span class="gradient">AI Liupen</span></h1>
+   <p>Uliza chochote. Niko tayari kukusaidia kwa Kiswahili au Kiingereza.</p>
+   <div class="suggestions">
+    <button data-prompt="Nielezee jinsi akili bandia inavyofanya kazi.">🧠 Nielezee AI inavyofanya kazi</button>
+    <button data-prompt="Nisaidie kuandika barua rasmi.">✍️ Nisaidie kuandika barua</button>
+    <button data-prompt="Nipe mpango wa kujifunza jambo jipya.">📚 Tengeneza mpango wa kujifunza</button>
+    <button data-prompt="Nipe mawazo ya biashara ndogo yenye mtaji mdogo.">💡 Mawazo ya biashara</button>
+   </div>
+  </div>
+  <div class="messages" id="messages" hidden></div>
+ </section>
+ <div class="composer"><div class="inputbox"><textarea id="prompt" rows="1" placeholder="Andika ujumbe wako hapa..."></textarea><button class="send" id="send" aria-label="Tuma">➤</button></div><div class="status" id="status"></div><div class="hint">AI inaweza kukosea. Hakiki taarifa muhimu.</div></div>
+</main></div>
+<script>
+const $=s=>document.querySelector(s);let chats=[],active=0;
+function fresh(){const c={title:"Mazungumzo mapya",items:[]};chats.unshift(c);active=0;render();$("#prompt").focus()}
+function render(){const c=chats[active];$("#welcome").hidden=!!(c&&c.items.length);$("#messages").hidden=!(c&&c.items.length);$("#messages").innerHTML="";
+ if(c)c.items.forEach(m=>{const d=document.createElement("div");d.className="msg "+m.role; if(m.role==="assistant"){const who=document.createElement("div");who.className="who";who.textContent="AI LIUPEN";d.append(who)}const body=document.createElement("div");body.textContent=m.text;d.append(body);$("#messages").append(d)});
+ $("#history").innerHTML="";chats.forEach((c,i)=>{const b=document.createElement("button");b.textContent=c.title;b.onclick=()=>{active=i;render()};$("#history").append(b)});
+ $("#content").scrollTop=$("#content").scrollHeight;
+}
+function add(role,text){const c=chats[active];c.items.push({role,text});if(c.items.length===1)c.title=text.slice(0,32)+(text.length>32?"…":"");render()}
+async function send(text){text=(text||$("#prompt").value).trim();if(!text)return;if(!chats.length)fresh();$("#prompt").value="";add("user",text);$("#status").textContent="AI Liupen inafikiria…";$("#send").disabled=true;
+ try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:chats[active].items})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Imeshindikana kupata jibu.");add("assistant",data.reply||"Samahani, sijapata jibu.");}
+ catch(e){add("assistant","Samahani, huduma ya AI haijaunganishwa au kuna hitilafu. "+e.message+" Hakikisha umeweka Gemini API key kwenye mipangilio ya Cloudflare.");}
+ finally{$("#status").textContent="";$("#send").disabled=false}
+}
+$("#send").onclick=()=>send();$("#prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+$("#newChat").onclick=fresh;$("#clearBtn").onclick=()=>{if(chats[active])chats[active].items=[];render()};
+document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>send(b.dataset.prompt));fresh();
+</script></body></html>
